@@ -1,0 +1,12 @@
+{
+  "name": "gastos-orlando",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Controle de gastos da viagem aos EUA (PWA pessoal, dados locais)",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "test:spec": "node --test --test-reporter=spec \"tests/*.test.js\""
+  },
+  "engines": { "node": ">=22" }
+}
