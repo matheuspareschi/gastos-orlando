@@ -33,3 +33,8 @@ node scripts/smoke.mjs
 - Apagar aporte é permitido mesmo deixando o saldo negativo; novos gastos continuam recusados até repor.
 - A data de qualquer registro pode ser editada.
 - Textos de erro: valem os do BDD (tabela 3.1).
+
+## Publicar (GitHub Pages)
+O deploy é feito por `.github/workflows/deploy.yml` a cada push na branch `main` (ou manualmente em Actions > Deploy no GitHub Pages > Run workflow). Ele roda os testes e publica só os arquivos do app.
+Configuração única: no repositório, Settings > Pages > Build and deployment > Source = **GitHub Actions**.
+O endereço fica `https://<usuario>.github.io/gastos-orlando/`. Todos os caminhos do app são relativos, então funciona nesse subcaminho.
