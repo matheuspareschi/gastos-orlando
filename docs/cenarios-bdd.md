@@ -128,6 +128,13 @@ Gerado por `npm run test:spec`. Itens "[AJUSTADO]" seguem decisões posteriores 
   ✔ parseMoney e parsePercent
   ✔ cashback arredondado ao centavo, sem float
 ✔ Dinheiro e formatação
+▶ PWA
+  ✔ o service worker guarda todo arquivo de src/, css/ e icons/ usado pelo app
+  ✔ o sw.js tem o marcador de versão trocado no deploy
+  ✔ o manifest é válido e os ícones existem
+  ✔ o index.html liga manifest, apple-touch-icon e modo standalone do iOS
+  ✔ os caminhos do app são relativos (funciona em /gastos-orlando/)
+✔ PWA
 ▶ Persistência local
   ✔ Os dados sobrevivem a recarregar o app
   ✔ Primeiro acesso começa vazio
@@ -145,7 +152,7 @@ Gerado por `npm run test:spec`. Itens "[AJUSTADO]" seguem decisões posteriores 
   ✔ Ação recusada não cria aviso de Desfazer nem muda nada
   ✔ Notifica quem escuta a cada mudança
 ✔ Desfazer
-ℹ tests 112
-ℹ pass 112
+ℹ tests 117
+ℹ pass 117
 ℹ fail 0
 ```

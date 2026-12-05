@@ -160,6 +160,28 @@ assert.match(await text(page, '#toast'), /Essa categoria tem registros e não po
 await page.reload();
 assert.match(await text(page, 'h1'), /Viagem EUA/);
 
+// 8b. O aviso "Desfazer" some depois de cerca de 4 s e a alteração continua valendo
+await page.click('.tab >> text=Histórico');
+await page.click('.slide >> text=Comida');
+await page.click('[data-sheet="delete"]');
+assert.match(await text(page, '#toast'), /Registro apagado/);
+await page.waitForTimeout(4400);
+assert.equal(await page.locator('#toast').isHidden(), true);
+assert.equal(await page.locator('.slide >> text=Comida').count(), 0);
+
+// 8c. Offline: depois do primeiro acesso o app abre sem rede, com os mesmos dados
+await page.evaluate(() => navigator.serviceWorker.ready);
+await page.reload(); // já controlado pelo service worker
+await page.evaluate(() => navigator.serviceWorker.ready);
+await page.context().setOffline(true);
+await page.reload();
+assert.match(await text(page, 'h1'), /Viagem EUA/);
+assert.match(await text(page, '.cash-row'), /US\$/);
+await page.click('.tab >> text=Gift cards');
+assert.match(await text(page, 'h1'), /Gift cards/);
+await shot(page, '15-offline');
+await page.context().setOffline(false);
+
 // 9. Tema escuro
 const dark = await session('dark');
 await dark.goto(url);

@@ -38,6 +38,8 @@ jobs:
             --exclude 'tests' --exclude 'scripts' --exclude 'docs' --exclude '.shots' \
             --exclude 'package.json' --exclude 'package-lock.json' --exclude 'README.md' --exclude '.gitignore'
           touch _site/.nojekyll
+          sed -i "s/__BUILD__/${GITHUB_SHA::10}/" _site/sw.js
+          grep -n "const VERSION" _site/sw.js
           find _site -type f | sort
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

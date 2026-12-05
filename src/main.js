@@ -88,6 +88,14 @@ function bindScreen(key) {
       haptic();
       ui.tab = 'inicio';
       render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
     };
   }
   if (key === 'budget') {
@@ -116,6 +124,14 @@ function deleteRecordById(id) {
   if (!res.ok) return showError(res.error);
   undoable('Registro apagado');
   render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 }
 
 function deleteCategoryByName(name) {
@@ -124,6 +140,14 @@ function deleteCategoryByName(name) {
   if (ui.filter === name) ui.filter = null;
   undoable('Categoria apagada');
   render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 }
 
 const actions = {
@@ -147,6 +171,14 @@ const actions = {
     else if (ui.giftStore) ui.giftStore = null;
     ui.newCategory = false;
     render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
   },
   'save-budget': () => {
     const res = store.run((s) => L.setBudget(s, ui.budgetCents));
@@ -154,12 +186,28 @@ const actions = {
     ui.route = 'settings';
     undoable('Orçamento salvo');
     render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
   },
   'remove-budget': () => {
     store.run((s) => L.removeBudget(s));
     ui.route = 'settings';
     undoable('Orçamento removido');
     render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
   },
   'toggle-new-category': () => { ui.newCategory = !ui.newCategory; render(); },
   'add-category': () => {
@@ -170,6 +218,14 @@ const actions = {
     ui.newCategory = false;
     undoable('Categoria criada');
     render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
   },
   'delete-category': ({ cat }) => deleteCategoryByName(cat),
 };
@@ -233,3 +289,11 @@ document.addEventListener('keydown', (e) => {
 if (store.loadStatus === 'corrupt') showError('Os dados salvos estavam ilegíveis. Uma cópia foi guardada no aparelho.');
 if (store.loadStatus === 'unavailable') showError('Armazenamento do navegador indisponível: nada será salvo.');
 render();
+
+// Pede ao navegador para não apagar os dados do app por falta de uso (o Safari pode ignorar).
+navigator.storage?.persist?.().catch(() => {});
+
+// Funciona sem internet: service worker (exige HTTPS ou localhost).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
