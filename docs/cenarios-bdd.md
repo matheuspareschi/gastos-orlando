@@ -128,7 +128,24 @@ Gerado por `npm run test:spec`. Itens "[AJUSTADO]" seguem decisões posteriores 
   ✔ parseMoney e parsePercent
   ✔ cashback arredondado ao centavo, sem float
 ✔ Dinheiro e formatação
-ℹ tests 99
-ℹ pass 99
+▶ Persistência local
+  ✔ Os dados sobrevivem a recarregar o app
+  ✔ Primeiro acesso começa vazio
+  ✔ Dado corrompido não é apagado e o app começa limpo
+  ✔ Estrutura inválida também é tratada como corrompida
+  ✔ Guarda só centavos inteiros, sem totais derivados
+  ✔ Falha ao gravar não altera o estado
+✔ Persistência local
+▶ Desfazer
+  ✔ Desfazer um registro que acabou de salvar
+  ✔ Desfazer uma edição
+  ✔ Desfazer uma exclusão
+  ✔ Só a última ação pode ser desfeita
+  ✔ Depois que o aviso some, a alteração continua valendo
+  ✔ Ação recusada não cria aviso de Desfazer nem muda nada
+  ✔ Notifica quem escuta a cada mudança
+✔ Desfazer
+ℹ tests 112
+ℹ pass 112
 ℹ fail 0
 ```
