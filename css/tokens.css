@@ -1,0 +1,58 @@
+/* Tokens de design (especificação de interface, seção 4). Use sempre o token. */
+:root {
+  color-scheme: light dark;
+
+  --cor-fundo: #F2F2F7;
+  --cor-superficie: #FFFFFF;
+  --cor-texto: #000000;
+  --cor-texto-secundario: #6C6C70;
+  --cor-destaque: #007AFF;
+  --cor-entrada: #1F8A3D;
+  --cor-erro: #D70015;
+  --cor-desabilitado-fundo: #E5E5EA;
+  --cor-desabilitado-texto: #8E8E93;
+  --cor-separador: #C6C6C8;
+
+  /* Tipografia em rem: 1rem = 17 pt (texto dinâmico do iOS escala o rem). */
+  --fonte-numero-destaque: 2.5882rem; /* 44 pt */
+  --fonte-titulo-grande: 2rem;        /* 34 pt */
+  --fonte-titulo-secao: 1.1765rem;    /* 20 pt */
+  --fonte-corpo: 1rem;                /* 17 pt */
+  --fonte-secundario: 0.8824rem;      /* 15 pt */
+  --fonte-legenda: 0.7647rem;         /* 13 pt */
+
+  --espaco-xs: 4px;
+  --espaco-sm: 8px;
+  --espaco-md: 12px;
+  --espaco-lg: 16px;
+  --espaco-xl: 24px;
+  --espaco-xxl: 32px;
+  --toque-minimo: 44px;
+  --botao-principal-altura: 50px;
+  --raio-bloco: 20px;
+  --raio-campo: 12px;
+  --barra-altura: 6px;
+  --barra-categoria-altura: 4px;
+
+  --sombra-folha: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  --sombra-fab: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #000000;
+    --cor-superficie: #1C1C1E;
+    --cor-texto: #FFFFFF;
+    --cor-texto-secundario: #98989F;
+    --cor-destaque: #0A84FF;
+    --cor-entrada: #30D158;
+    --cor-erro: #FF453A;
+    --cor-desabilitado-fundo: #2C2C2E;
+    --cor-desabilitado-texto: #8E8E93;
+    --cor-separador: #38383A;
+    --sombra-folha: 0 -4px 24px rgba(0, 0, 0, 0.4);
+  }
+}

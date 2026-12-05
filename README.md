@@ -1,6 +1,6 @@
 # Gastos Orlando — controle de gastos da viagem aos EUA
 
-PWA pessoal (iPhone), dados só no aparelho. **Estado atual: etapas 1 (domínio + testes) e 2 (persistência local) concluídas.**
+PWA pessoal (iPhone), dados só no aparelho. **Estado atual: etapas 1 (domínio), 2 (persistência) e 3 (telas) concluídas. Falta a etapa 4 (PWA/offline e acabamento).**
 
 ## Testar
 ```bash
@@ -9,9 +9,22 @@ npm run test:spec # saída detalhada
 ```
 Status de cada cenário do BDD: `docs/cenarios-bdd.md`.
 
+## Rodar no navegador
+Os módulos ES exigem um servidor (não abre por `file://`):
+```bash
+python3 -m http.server 8000   # depois abra http://localhost:8000
+```
+Teste de fumaça no navegador (Playwright, percorre todos os fluxos e salva capturas em `.shots/`):
+```bash
+node scripts/smoke.mjs
+```
+
 ## Estrutura
 - `src/domain/` funções puras: `ledger.js` (regras, seletores, mutações), `money.js` (centavos, formatação, cashback), `messages.js` (textos exatos).
 - `src/storage/store.js` localStorage injetável, estado da app e "Desfazer" de um nível. Dado ilegível é copiado para `gastos-orlando:corrompido` em vez de apagado.
+- `src/ui/` telas (`screens.js`), folha de registro (`sheet.js`), aviso Desfazer (`toast.js`), campo de dinheiro, utilitários.
+- `src/main.js` liga tudo: estado da interface, eventos, deslizar para apagar.
+- `css/tokens.css` tokens da especificação; `css/app.css` estilos.
 - `tests/` cenários do BDD (`bdd.test.js`) e persistência/desfazer (`storage.test.js`).
 
 ## Decisões posteriores ao BDD
