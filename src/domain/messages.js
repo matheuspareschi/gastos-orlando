@@ -10,6 +10,7 @@ export const MSG = Object.freeze({
   PERCENTUAL: 'Informe um percentual entre 0% e 100%',
   SEM_LOJA: 'Informe a loja',
   SEM_NOME: 'Informe um nome',
+  SEM_NOME_GASTO: 'Informe o nome do gasto', // novo (pedido depois do BDD)
   APAGAR_SALDO_INICIAL: 'O saldo inicial não pode ser apagado',
   SEM_SALDO_INICIAL: 'Informe o saldo inicial antes de registrar',
   CATEGORIA_EM_USO: 'Essa categoria tem registros e não pode ser apagada',

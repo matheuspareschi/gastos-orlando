@@ -43,7 +43,7 @@ describe('2.1 Saldo da conta', () => {
   });
   it('Registrar algo antes de informar o saldo inicial (suposição)', () => {
     const s = L.createState();
-    refused(L.addRecord(s, { type: 'expense', amount: D(18), category: 'Comida', date: TODAY }), 'Informe o saldo inicial antes de registrar');
+    refused(L.addRecord(s, { type: 'expense', name: 'Almoço', amount: D(18), category: 'Comida', date: TODAY }), 'Informe o saldo inicial antes de registrar');
     assert.equal(s.records.length, 0);
   });
   for (const [acao, valor] of [['informar o saldo inicial', 0], ['adicionar dólar', -2000], ['adicionar dólar', null]]) {
@@ -169,7 +169,7 @@ describe('2.3 Compra na loja', () => {
   it('Recusar parte do gift card maior que o saldo dele', () => {
     let s = gift(withOpening(), 'Adidas', 40, 5);
     const n = s.records.length;
-    refused(L.addRecord(s, { type: 'storePurchase', store: 'Adidas', amount: D(120), giftPart: D(100), category: 'Roupas', date: TODAY }), 'Saldo do gift card insuficiente');
+    refused(L.addRecord(s, { type: 'storePurchase', name: 'Tênis', store: 'Adidas', amount: D(120), giftPart: D(100), category: 'Roupas', date: TODAY }), 'Saldo do gift card insuficiente');
     assert.equal(s.records.length, n);
   });
   it('Recusar quando o resto não cabe no saldo da conta', () => {
@@ -177,23 +177,23 @@ describe('2.3 Compra na loja', () => {
     s = gift(s, 'Adidas', 100, 5); // conta 20 (115-100+5)
     s = must(L.updateRecord(s, idOf(s, 'opening'), { amount: D(110) })); // conta 15
     assert.equal(bal(s), D(15));
-    refused(L.addRecord(s, { type: 'storePurchase', store: 'Adidas', amount: D(120), giftPart: D(100), category: 'Roupas', date: TODAY }), 'Saldo insuficiente na conta');
+    refused(L.addRecord(s, { type: 'storePurchase', name: 'Tênis', store: 'Adidas', amount: D(120), giftPart: D(100), category: 'Roupas', date: TODAY }), 'Saldo insuficiente na conta');
     assert.equal(cardOf(s, 'Adidas').balance, D(100));
   });
   it('Recusar parte do gift card maior que o total da compra', () => {
     const s = gift(withOpening(), 'Adidas', 100, 5);
-    refused(L.addRecord(s, { type: 'storePurchase', store: 'Adidas', amount: D(60), giftPart: D(80), category: 'Roupas', date: TODAY }), 'A parte do gift card não pode passar do valor da compra');
+    refused(L.addRecord(s, { type: 'storePurchase', name: 'Tênis', store: 'Adidas', amount: D(60), giftPart: D(80), category: 'Roupas', date: TODAY }), 'A parte do gift card não pode passar do valor da compra');
   });
   it('Recusar compra sem loja', () => {
-    refused(L.addRecord(withOpening(), { type: 'storePurchase', store: '', amount: D(60), giftPart: 0, category: 'Roupas', date: TODAY }), 'Informe a loja');
+    refused(L.addRecord(withOpening(), { type: 'storePurchase', name: 'Tênis', store: '', amount: D(60), giftPart: 0, category: 'Roupas', date: TODAY }), 'Informe a loja');
   });
   it('Recusar compra sem categoria, mesmo pagando tudo com gift card', () => {
     const s = gift(withOpening(), 'Adidas', 100, 5);
-    refused(L.addRecord(s, { type: 'storePurchase', store: 'Adidas', amount: D(60), giftPart: D(60), date: TODAY }), 'Escolha uma categoria');
+    refused(L.addRecord(s, { type: 'storePurchase', name: 'Tênis', store: 'Adidas', amount: D(60), giftPart: D(60), date: TODAY }), 'Escolha uma categoria');
   });
   for (const v of [0, -6000, null]) {
     it(`Recusar valor total inválido: ${v}`, () => {
-      refused(L.addRecord(withOpening(), { type: 'storePurchase', store: 'Adidas', amount: v, giftPart: 0, category: 'Roupas', date: TODAY }), 'Informe um valor maior que zero');
+      refused(L.addRecord(withOpening(), { type: 'storePurchase', name: 'Tênis', store: 'Adidas', amount: v, giftPart: 0, category: 'Roupas', date: TODAY }), 'Informe um valor maior que zero');
     });
   }
 });
@@ -216,15 +216,15 @@ describe('2.4 Gasto direto', () => {
   }
   it('Recusar gasto maior que o saldo da conta', () => {
     const s = withOpening(15);
-    refused(L.addRecord(s, { type: 'expense', amount: D(18), category: 'Comida', date: TODAY }), 'Saldo insuficiente na conta');
+    refused(L.addRecord(s, { type: 'expense', name: 'Almoço', amount: D(18), category: 'Comida', date: TODAY }), 'Saldo insuficiente na conta');
     assert.equal(bal(s), D(15));
   });
   it('Recusar gasto sem categoria', () => {
-    refused(L.addRecord(withOpening(), { type: 'expense', amount: D(18), date: TODAY }), 'Escolha uma categoria');
+    refused(L.addRecord(withOpening(), { type: 'expense', name: 'Almoço', amount: D(18), date: TODAY }), 'Escolha uma categoria');
   });
   for (const v of [0, -1800, null]) {
     it(`Recusar valor inválido no gasto: ${v}`, () => {
-      refused(L.addRecord(withOpening(), { type: 'expense', amount: v, category: 'Comida', date: TODAY }), 'Informe um valor maior que zero');
+      refused(L.addRecord(withOpening(), { type: 'expense', name: 'Almoço', amount: v, category: 'Comida', date: TODAY }), 'Informe um valor maior que zero');
     });
   }
 });
@@ -532,7 +532,7 @@ describe('2.10 Apagar registros', () => {
     s = must(L.deleteRecord(s, idOf(s, 'topup')));
     assert.equal(bal(s), D(-150));
     // com saldo negativo, novos gastos seguem recusados e um aporte reabilita o saldo
-    refused(L.addRecord(s, { type: 'expense', amount: D(1), category: 'Comida', date: TODAY }), 'Saldo insuficiente na conta');
+    refused(L.addRecord(s, { type: 'expense', name: 'Almoço', amount: D(1), category: 'Comida', date: TODAY }), 'Saldo insuficiente na conta');
     s = add(s, { type: 'topup', amount: D(300) });
     assert.equal(bal(s), D(150));
   });

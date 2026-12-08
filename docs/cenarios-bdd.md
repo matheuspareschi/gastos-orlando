@@ -128,6 +128,22 @@ Gerado por `npm run test:spec`. Itens "[AJUSTADO]" seguem decisões posteriores 
   ✔ parseMoney e parsePercent
   ✔ cashback arredondado ao centavo, sem float
 ✔ Dinheiro e formatação
+▶ Nome do gasto
+  ✔ Usa o texto de erro novo
+  ✔ Recusar gasto sem nome
+  ✔ Recusar nome só com espaços
+  ✔ Recusar compra na loja sem nome
+  ✔ O nome é guardado sem espaços nas pontas e limitado a 60 caracteres
+  ✔ Dois gastos de mesmo valor e categoria se distinguem pelo nome
+  ✔ Compra de gift card e aporte não pedem nome (e ignoram um nome enviado)
+  ✔ Editar o nome de um gasto
+  ✔ Não deixar o nome em branco ao editar
+  ✔ Editar o nome da compra na loja
+✔ Nome do gasto
+▶ Dados antigos (sem nome)
+  ✔ Registros salvos antes do campo Nome continuam carregando
+  ✔ Registro antigo pode ser apagado, mas editar exige informar o nome
+✔ Dados antigos (sem nome)
 ▶ PWA
   ✔ o service worker guarda todo arquivo de src/, css/ e icons/ usado pelo app
   ✔ o sw.js tem o marcador de versão trocado no deploy
@@ -152,7 +168,7 @@ Gerado por `npm run test:spec`. Itens "[AJUSTADO]" seguem decisões posteriores 
   ✔ Ação recusada não cria aviso de Desfazer nem muda nada
   ✔ Notifica quem escuta a cada mudança
 ✔ Desfazer
-ℹ tests 117
-ℹ pass 117
+ℹ tests 129
+ℹ pass 129
 ℹ fail 0
 ```

@@ -12,6 +12,7 @@ const TYPES = ['opening', 'topup', 'expense', 'giftPurchase', 'storePurchase'];
 function validRecord(r) {
   if (!r || !TYPES.includes(r.type) || !isInt(r.id) || !isInt(r.amount) || r.amount <= 0) return false;
   if (typeof r.date !== 'string') return false;
+  if (r.name != null && typeof r.name !== 'string') return false;
   if (r.type === 'giftPurchase' && !isInt(r.percentBp)) return false;
   if (r.type === 'storePurchase' && !(isInt(r.giftPart) && r.giftPart >= 0 && r.giftPart <= r.amount)) return false;
   if ((r.type === 'giftPurchase' || r.type === 'storePurchase') && typeof r.store !== 'string') return false;

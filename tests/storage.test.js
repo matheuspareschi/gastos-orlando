@@ -13,7 +13,7 @@ const start = (storage = memory()) => {
   st.run((s) => L.setOpeningBalance(s, { amount: D(985.5), date: TODAY }));
   return st;
 };
-const gasto = (v, categoria = 'Comida') => (s) => L.addRecord(s, { type: 'expense', amount: D(v), category: categoria, date: TODAY });
+const gasto = (v, categoria = 'Comida') => (s) => L.addRecord(s, { type: 'expense', name: 'Almoço', amount: D(v), category: categoria, date: TODAY });
 
 describe('Persistência local', () => {
   it('Os dados sobrevivem a recarregar o app', () => {
@@ -86,7 +86,7 @@ describe('Desfazer', () => {
     assert.equal(L.balance(st.getState()), D(985.5));
     st.undo();
     assert.equal(L.balance(st.getState()), D(967.5));
-    assert.deepEqual(st.getState().records.at(-1), { id, type: 'expense', amount: D(18), category: 'Comida', date: TODAY });
+    assert.deepEqual(st.getState().records.at(-1), { id, type: 'expense', name: 'Almoço', amount: D(18), category: 'Comida', date: TODAY });
   });
   it('Só a última ação pode ser desfeita', () => {
     const st = start();

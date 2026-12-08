@@ -11,7 +11,7 @@ const keyOf = (s) => String(s ?? '').trim().toLowerCase();
 
 const FIELD_OF = {
   [MSG.VALOR]: 'amount', [MSG.SALDO_CONTA]: 'amount', [MSG.GIFT_MENOR_USADO]: 'amount',
-  [MSG.SEM_CATEGORIA]: 'category', [MSG.PERCENTUAL]: 'percent', [MSG.SEM_LOJA]: 'store',
+  [MSG.SEM_CATEGORIA]: 'category', [MSG.SEM_NOME_GASTO]: 'name', [MSG.PERCENTUAL]: 'percent', [MSG.SEM_LOJA]: 'store',
   [MSG.SALDO_GIFT]: 'giftPart', [MSG.PARTE_GIFT]: 'giftPart', [MSG.DATA]: 'date',
 };
 
@@ -39,9 +39,9 @@ export function createSheet({ store, saved, deleted, fail }) {
     const f = S.f;
     const base = { date: f.date, amount: f.amount };
     let extra = {};
-    if (S.type === 'expense') extra = { category: f.category };
+    if (S.type === 'expense') extra = { name: f.name, category: f.category };
     if (S.type === 'giftPurchase') extra = { store: f.store, percentBp: parsePercent(f.percent), category: f.category };
-    if (S.type === 'storePurchase') extra = { store: f.store, giftPart: f.giftPart ?? 0, category: f.category };
+    if (S.type === 'storePurchase') extra = { name: f.name, store: f.store, giftPart: f.giftPart ?? 0, category: f.category };
     return S.mode === 'new'
       ? (s) => L.addRecord(s, { type: S.type, ...base, ...extra })
       : (s) => L.updateRecord(s, S.id, { ...base, ...extra });
@@ -104,6 +104,8 @@ export function createSheet({ store, saved, deleted, fail }) {
         ? `<button class="row" data-sheet="view" data-view="type"><span>Tipo</span><span class="muted" style="display:inline-flex;align-items:center;gap:4px">${esc(typeLabel(t))}${chev}</span></button>`
         : `<div class="row"><span>Tipo</span><span class="muted">${esc(typeLabel(t))}</span></div>`);
     }
+    const nameRow = `<div><label class="row"><span>Nome</span><input id="f-name" class="text-input" maxlength="60" placeholder="${t === 'expense' ? 'Ex.: Almoço' : 'Ex.: Tênis'}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Nome do gasto"></label>${err('name')}</div>`;
+    if (t === 'expense') rows.push(nameRow);
     if (t === 'giftPurchase') {
       rows.push(`<div><label class="row"><span>Loja</span><input id="f-store" class="text-input" list="stores" placeholder="Ex.: Gap" autocomplete="off" autocapitalize="words" aria-label="Loja" ${S.mode === 'edit' ? 'readonly' : ''}></label>${err('store')}
         <datalist id="stores">${[...new Set(state().records.filter((r) => r.type === 'giftPurchase').map((r) => r.store))].map((n) => `<option value="${esc(n)}"></option>`).join('')}</datalist></div>`);
@@ -113,6 +115,7 @@ export function createSheet({ store, saved, deleted, fail }) {
         ? `<div><button class="row" data-sheet="view" data-view="store"><span>Loja</span><span class="${f.store ? '' : 'muted'}" style="display:inline-flex;align-items:center;gap:4px">${esc(f.store || 'Escolher')}${chev}</span></button>${err('store')}</div>`
         : `<div class="row"><span>Loja</span><span class="muted">${esc(f.store)}</span></div>`);
     }
+    if (t === 'storePurchase') rows.push(nameRow);
     rows.push(`<div><div class="big-field"><div class="field-label">${t === 'storePurchase' ? 'Valor total' : 'Valor'}</div><input id="f-amount" class="money-input" placeholder="US$ 0,00" aria-label="${t === 'storePurchase' ? 'Valor total' : 'Valor'}"></div>${err('amount')}</div>`);
     if (t === 'giftPurchase') {
       rows.push(`<div><label class="row"><span>Percentual de cashback</span><span style="display:inline-flex;align-items:center;gap:4px;width:40%"><input id="f-percent" class="text-input" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Percentual de cashback, de 0 a 100 por cento"><span aria-hidden="true">%</span></span></label>${err('percent')}</div>`);
@@ -175,6 +178,11 @@ export function createSheet({ store, saved, deleted, fail }) {
         refresh();
       });
     }
+    const nm = root.querySelector('#f-name');
+    if (nm) {
+      nm.value = f.name;
+      nm.addEventListener('input', () => { f.name = nm.value; S.dirty.add('name'); refresh(); });
+    }
     const pc = root.querySelector('#f-percent');
     if (pc) {
       pc.value = f.percent;
@@ -204,7 +212,7 @@ export function createSheet({ store, saved, deleted, fail }) {
       mode: edit ? 'edit' : 'new', id: record?.id, orig: record, type: record?.type ?? 'expense', view: 'form',
       dirty: new Set(),
       f: {
-        amount: record?.amount ?? null, category: record?.category ?? '', date: record?.date ?? todayISO(),
+        amount: record?.amount ?? null, name: record?.name ?? '', category: record?.category ?? '', date: record?.date ?? todayISO(),
         store: record?.store ?? '', giftPart: record?.giftPart ?? null, giftPartTouched: edit,
         percent: record?.percentBp ? String(record.percentBp / 100).replace('.', ',') : '',
       },

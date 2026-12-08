@@ -33,6 +33,7 @@ node scripts/smoke.mjs
 - Total por categoria (confirmado): conta tudo o que é gasto na categoria, seja pago com gift card ou com a conta (compras na loja pelo valor inteiro). Gift card ainda não usado não conta na categoria; a compra dele entra só no gasto total.
 - Apagar aporte é permitido mesmo deixando o saldo negativo; novos gastos continuam recusados até repor.
 - A data de qualquer registro pode ser editada.
+- Nome do gasto: obrigatório em Gasto e em Compra na loja (máx. 60 caracteres), com o texto de erro novo "Informe o nome do gasto". Aparece como título no Histórico. Registros salvos antes desse campo continuam válidos; para editá-los é preciso informar o nome.
 - Textos de erro: valem os do BDD (tabela 3.1).
 
 ## Publicar (GitHub Pages)

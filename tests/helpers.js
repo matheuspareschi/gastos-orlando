@@ -17,10 +17,10 @@ export const refused = (res, message) => {
 export const withOpening = (dollars = 1032) =>
   must(L.setOpeningBalance(L.createState(), { amount: D(dollars) }, { today: '2026-12-01' }));
 export const add = (state, input) => must(L.addRecord(state, { date: TODAY, ...input }));
-export const expense = (state, dollars, category = 'Comida') => add(state, { type: 'expense', amount: D(dollars), category });
+export const expense = (state, dollars, category = 'Comida', name = 'Almoço') => add(state, { type: 'expense', name, amount: D(dollars), category });
 export const gift = (state, store, dollars, pct, category = 'Roupas') =>
   add(state, { type: 'giftPurchase', store, amount: D(dollars), percentBp: pct * 100, category });
-export const shop = (state, store, total, giftPart, category = 'Roupas') =>
-  add(state, { type: 'storePurchase', store, amount: D(total), giftPart: D(giftPart), category });
+export const shop = (state, store, total, giftPart, category = 'Roupas', name = 'Tênis') =>
+  add(state, { type: 'storePurchase', name, store, amount: D(total), giftPart: D(giftPart), category });
 export const lastId = (state) => state.records.at(-1).id;
 export const idOf = (state, type, nth = 0) => state.records.filter((r) => r.type === type)[nth].id;

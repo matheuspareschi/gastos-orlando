@@ -1,5 +1,6 @@
 // Domínio puro: tudo é derivado da lista de registros (nada de totais guardados).
-// Registro: { id, type, date, amount, category?, store?, percentBp?, giftPart? }
+// Registro: { id, type, date, amount, name?, category?, store?, percentBp?, giftPart? }
+// name: obrigatório em 'expense' e 'storePurchase' (registros antigos sem nome continuam válidos até serem editados).
 // type: 'opening' | 'topup' | 'expense' | 'giftPurchase' | 'storePurchase'
 import { MSG, excedido } from './messages.js';
 import { cashbackOf, formatUSD } from './money.js';
@@ -139,6 +140,7 @@ function checkFields(r, others) {
   if (t === 'giftPurchase' || t === 'storePurchase') {
     if (!key(r.store)) return MSG.SEM_LOJA;
   }
+  if ((t === 'expense' || t === 'storePurchase') && !String(r.name ?? '').trim()) return MSG.SEM_NOME_GASTO;
   if (!validAmount(r.amount)) return MSG.VALOR;
   if (t === 'giftPurchase') {
     if (!Number.isInteger(r.percentBp) || r.percentBp <= 0 || r.percentBp >= 10000) return MSG.PERCENTUAL;
@@ -157,6 +159,8 @@ function checkFields(r, others) {
 function normalize(input) {
   const r = { ...input };
   if (r.store != null) r.store = String(r.store).trim();
+  if (r.name != null) r.name = String(r.name).trim().slice(0, 60);
+  if (r.type !== 'expense' && r.type !== 'storePurchase') delete r.name;
   if (r.type === 'storePurchase' && r.giftPart == null) r.giftPart = 0;
   return r;
 }
@@ -164,9 +168,9 @@ function normalize(input) {
 const EDITABLE = {
   opening: ['amount', 'date'],
   topup: ['amount', 'date'],
-  expense: ['amount', 'category', 'date'],
+  expense: ['name', 'amount', 'category', 'date'],
   giftPurchase: ['amount', 'category', 'date', 'percentBp'],
-  storePurchase: ['amount', 'giftPart', 'category', 'date'],
+  storePurchase: ['name', 'amount', 'giftPart', 'category', 'date'],
 };
 
 // ---------- Mutações (retornam novo estado; nunca alteram o antigo) ----------

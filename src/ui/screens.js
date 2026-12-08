@@ -74,14 +74,14 @@ function describe(r) {
   switch (r.type) {
     case 'opening': return { icon: icons.in, kind: 'in', title: 'Saldo inicial', sub: 'Aporte', amount: entry(r.amount), cls: 'entrada', say: `entrada de ${spoken(r.amount)}` };
     case 'topup': return { icon: icons.in, kind: 'in', title: 'Aporte', sub: 'Adicionar dólar', amount: entry(r.amount), cls: 'entrada', say: `entrada de ${spoken(r.amount)}` };
-    case 'expense': return { icon: icons.out, title: r.category, sub: 'Gasto', amount: exit(r.amount), say: `saída de ${spoken(r.amount)}` };
+    case 'expense': return { icon: icons.out, title: r.name || r.category, sub: r.name ? `Gasto · ${r.category}` : 'Gasto', amount: exit(r.amount), say: `saída de ${spoken(r.amount)}` };
     case 'giftPurchase': return { icon: icons.out, title: r.store, sub: `Compra de gift card · cashback ${percentText(r.percentBp)} · ${r.category}`, amount: exit(r.amount), say: `saída de ${spoken(r.amount)}` };
     default: {
       const conta = r.amount - r.giftPart;
-      const sub = `Compra na loja · ${r.category}${r.giftPart > 0 && conta > 0 ? ` · ${money(r.giftPart)} do gift card` : ''}`;
+      const sub = `Compra na loja · ${r.name ? `${r.store} · ` : ''}${r.category}${r.giftPart > 0 && conta > 0 ? ` · ${money(r.giftPart)} do gift card` : ''}`;
       return conta > 0
-        ? { icon: icons.store, title: r.store, sub, amount: exit(conta), say: `saída de ${spoken(conta)} da conta` }
-        : { icon: icons.store, title: r.store, sub, amount: money(r.giftPart), cls: 'muted', say: `${spoken(r.giftPart)} pagos com gift card, sem mexer na conta` };
+        ? { icon: icons.store, title: r.name || r.store, sub, amount: exit(conta), say: `saída de ${spoken(conta)} da conta` }
+        : { icon: icons.store, title: r.name || r.store, sub, amount: money(r.giftPart), cls: 'muted', say: `${spoken(r.giftPart)} pagos com gift card, sem mexer na conta` };
     }
   }
 }
