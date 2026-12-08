@@ -29,6 +29,7 @@ node scripts/smoke.mjs
 - `tests/` cenários do BDD (`bdd.test.js`) e persistência/desfazer (`storage.test.js`).
 
 ## Decisões posteriores ao BDD
+Texto completo e com cenários em [`docs/decisoes.md`](docs/decisoes.md) (vale sobre o BDD e a especificação de interface nos pontos listados). Resumo:
 - Cashback: percentual maior que 0% e menor que 100% (0% e 100% são recusados), informado a cada compra de gift card.
 - Total por categoria (confirmado): conta tudo o que é gasto na categoria, seja pago com gift card ou com a conta (compras na loja pelo valor inteiro). Gift card ainda não usado não conta na categoria; a compra dele entra só no gasto total.
 - Apagar aporte é permitido mesmo deixando o saldo negativo; novos gastos continuam recusados até repor.
